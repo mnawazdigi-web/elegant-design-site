@@ -1,7 +1,6 @@
-// next.config.ts
-import type { NextConfig } from 'next'
+// next.config.js
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   images: {
     // Allow images from elegantdesignpk.com for migration phase
     remotePatterns: [
