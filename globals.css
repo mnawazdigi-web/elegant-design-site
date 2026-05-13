@@ -1,0 +1,337 @@
+/* app/globals.css */
+/* Elegant Design & Construction — Global Styles */
+/* Rule: Every line of CSS serves a revenue goal. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS CUSTOM PROPERTIES ──────────────────────────────────────────────── */
+:root {
+  --gallery-white: #FAF8F4;
+  --gallery-stone: #E8E4DC;
+  --gallery-cream: #F0EDE6;
+  --navy: #1B2A4A;
+  --navy-dark: #111D33;
+  --charcoal: #2D2D2D;
+  --charcoal-light: #4A4A4A;
+  --charcoal-muted: #7A7A7A;
+  --gold: #C5A55A;
+  --gold-pale: #EDE0C4;
+  --section-max: 1280px;
+  --nav-height: 80px;
+}
+
+/* ── BASE RESET ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--gallery-white);
+  color: var(--charcoal);
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── TYPOGRAPHY BASE ────────────────────────────────────────────────────── */
+
+/* Display headlines use Cormorant Garamond */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Eyebrow label — the tiny uppercase text above section headlines */
+.eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Section headline — the main editorial display text */
+.headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+/* The gold divider line */
+.gold-line {
+  display: block;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+/* ── SECTION LAYOUT ─────────────────────────────────────────────────────── */
+.container-luxury {
+  width: 100%;
+  max-width: var(--section-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container-luxury { padding: 0 1.25rem; }
+}
+
+/* Standard section padding */
+.section-pad {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* ── BUTTON SYSTEM ──────────────────────────────────────────────────────── */
+
+/* Primary CTA — Navy fill */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background-color: var(--navy);
+  color: #FAF8F4;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border: 1px solid var(--navy);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(27, 42, 74, 0.2);
+}
+
+/* Ghost CTA — outlined */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border: 1px solid var(--navy);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  background: var(--navy);
+  color: var(--gallery-white);
+}
+
+/* Gold text link with underline animation */
+.link-gold {
+  color: var(--gold);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+}
+
+.link-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.link-gold:hover::after { width: 100%; }
+
+/* ── CARD SYSTEM ────────────────────────────────────────────────────────── */
+.card-luxury {
+  background: #FFFFFF;
+  border: 1px solid var(--gallery-stone);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-luxury:hover {
+  box-shadow: 0 12px 60px -12px rgba(27, 42, 74, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ── FORM SYSTEM ────────────────────────────────────────────────────────── */
+.input-luxury {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--gallery-stone);
+  border-radius: 0;
+  padding: 0.875rem 1rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-luxury:focus {
+  border-color: var(--navy);
+}
+
+.input-luxury::placeholder {
+  color: var(--charcoal-muted);
+  font-weight: 300;
+}
+
+/* ── UTILITY OVERRIDES ──────────────────────────────────────────────────── */
+::selection {
+  background: var(--gold-pale);
+  color: var(--navy);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gallery-white); }
+::-webkit-scrollbar-thumb { background: var(--gallery-stone); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--charcoal-muted); }
+
+/* ── ANIMATION UTILITIES ─────────────────────────────────────────────────── */
+@keyframes kenBurns {
+  0%   { transform: scale(1.0) translate(0%, 0%); }
+  50%  { transform: scale(1.08) translate(-1%, -0.5%); }
+  100% { transform: scale(1.12) translate(1%, 1%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* Stagger delays for Intersection Observer-based reveals */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ── HERO-SPECIFIC ──────────────────────────────────────────────────────── */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 29, 51, 0.72) 0%,
+    rgba(17, 29, 51, 0.4) 50%,
+    rgba(17, 29, 51, 0.15) 100%
+  );
+}
+
+/* ── PORTFOLIO GRID ─────────────────────────────────────────────────────── */
+.portfolio-grid {
+  columns: 3;
+  column-gap: 1.5rem;
+}
+
+@media (max-width: 1024px) { .portfolio-grid { columns: 2; } }
+@media (max-width: 640px) { .portfolio-grid { columns: 1; } }
+
+.portfolio-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.portfolio-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.04);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17,29,51,0.85) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+/* ── PROCESS TIMELINE ───────────────────────────────────────────────────── */
+.process-step::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  width: 1px;
+  height: calc(100% + 2rem);
+  background: var(--gallery-stone);
+  transform: translateX(-50%);
+}
+
+.process-step:last-child::before {
+  display: none;
+}
+
+/* ── STEP PROGRESS BAR (Contact Form) ──────────────────────────────────── */
+.step-bar {
+  height: 2px;
+  background: var(--gallery-stone);
+  position: relative;
+  overflow: visible;
+}
+
+.step-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
